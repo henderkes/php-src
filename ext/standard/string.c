@@ -2912,6 +2912,7 @@ PHP_FUNCTION(ucwords)
 	r = Z_STRVAL_P(return_value);
 
 	*r = zend_toupper_ascii((unsigned char) *r);
+	ZEND_UNROLL(4)
 	for (r_end = r + Z_STRLEN_P(return_value) - 1; r < r_end; ) {
 		if (mask[(unsigned char)*r++]) {
 			*r = zend_toupper_ascii((unsigned char) *r);
@@ -3756,6 +3757,7 @@ PHP_FUNCTION(strrev)
 		} while (e - s > 15);
 	}
 #endif
+	ZEND_UNROLL(4)
 	while (e >= s) {
 		*p++ = *e--;
 	}

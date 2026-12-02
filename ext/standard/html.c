@@ -1371,6 +1371,7 @@ static zend_string *escape_html_entities_from(const unsigned char *old, size_t o
 			}
 			const unsigned char *in = &old[cursor], *const end = &old[oldlen];
 			char *out = &ZSTR_VAL(replaced)[len];
+			ZEND_UNROLL(4)
 			do {
 				*out++ = *in++;
 			} while (in < end && is_non_special_ascii(*in));

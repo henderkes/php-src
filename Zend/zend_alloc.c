@@ -1554,7 +1554,7 @@ static zend_never_inline void *zend_mm_alloc_small_slow(zend_mm_heap *heap, uint
 	zend_mm_chunk *chunk;
 	int page_num;
 	zend_mm_bin *bin;
-	zend_mm_free_slot *p, *end;
+	zend_mm_free_slot *p;
 
 #if ZEND_DEBUG
 	bin = (zend_mm_bin*)zend_mm_alloc_pages(heap, bin_pages[bin_num], bin_data_size[bin_num] ZEND_FILE_LINE_RELAY_CC ZEND_FILE_LINE_ORIG_RELAY_CC);
@@ -1577,6 +1577,7 @@ static zend_never_inline void *zend_mm_alloc_small_slow(zend_mm_heap *heap, uint
 	if (bin_pages[bin_num] > 1) {
 		uint32_t i = 1;
 
+		ZEND_UNROLL(4)
 		do {
 			chunk->map[page_num+i] = ZEND_MM_NRUN(bin_num, i);
 			i++;
@@ -1584,9 +1585,9 @@ static zend_never_inline void *zend_mm_alloc_small_slow(zend_mm_heap *heap, uint
 	}
 
 	/* create a linked list of elements from 1 to last */
-	end = (zend_mm_free_slot*)((char*)bin + (bin_data_size[bin_num] * (bin_elements[bin_num] - 1)));
 	heap->free_slot[bin_num] = p = (zend_mm_free_slot*)((char*)bin + bin_data_size[bin_num]);
-	do {
+	ZEND_UNROLL(4)
+	for (uint32_t i = 2; i < bin_elements[bin_num]; i++) {
 		zend_mm_set_next_free_slot(heap, bin_num, p, (zend_mm_free_slot*)((char*)p + bin_data_size[bin_num]));
 #if ZEND_DEBUG
 		do {
@@ -1595,7 +1596,7 @@ static zend_never_inline void *zend_mm_alloc_small_slow(zend_mm_heap *heap, uint
 		} while (0);
 #endif
 		p = (zend_mm_free_slot*)((char*)p + bin_data_size[bin_num]);
-	} while (p != end);
+	}
 
 	/* terminate list using NULL */
 	p->next_free_slot = NULL;

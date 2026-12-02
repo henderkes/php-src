@@ -62,6 +62,7 @@ static inline void Snefru(uint32_t input[16])
 	for (index = 0; index < 8; index++) {
 		t0 = tables[2*index+0];
 		t1 = tables[2*index+1];
+		ZEND_UNROLL(4)
 		for (b = 0; b < 4; b++) {
 			round(B15, B00, B01, t0);
 			round(B00, B01, B02, t0);

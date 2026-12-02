@@ -2751,6 +2751,7 @@ PHP_FUNCTION(array_fill)
 				ZVAL_UNDEF(zv);
 				zv++;
 			}
+			ZEND_UNROLL(4)
 			while (num--) {
 				ZVAL_COPY_VALUE(zv, val);
 				zv++;
@@ -4483,6 +4484,7 @@ PHP_FUNCTION(array_keys)
 				/* Optimistic case: range(0..n-1) for vector-like packed array */
 				zend_ulong lval = 0;
 
+				ZEND_UNROLL(4)
 				for (; lval < elem_count; ++lval) {
 					ZEND_HASH_FILL_SET_LONG(lval);
 					ZEND_HASH_FILL_NEXT();

@@ -475,6 +475,7 @@ ZEND_ATTRIBUTE_NONNULL ZEND_API zend_result ZEND_FASTCALL zend_hash_fconvert_pac
 	ht->nTableMask = HT_SIZE_TO_MASK(ht->nTableSize);
 	HT_SET_DATA_ADDR(ht, new_data);
 	dst = ht->arData;
+	ZEND_UNROLL(4)
 	for (i = 0; i < ht->nNumUsed; i++) {
 		ZVAL_COPY_VALUE(&dst->val, src);
 		dst->h = i;

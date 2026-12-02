@@ -61,6 +61,7 @@ alignas(16) static const char zend_hexconvtab[] = "0123456789abcdef";
 
 static zend_always_inline void zend_bin2hex_impl(char *out, const unsigned char *in, size_t in_len, const char *hexconvtab)
 {
+	ZEND_UNROLL(4)
 	for (size_t i = 0; i < in_len; i++) {
 		out[i * 2] = hexconvtab[in[i] >> 4];
 		out[i * 2 + 1] = hexconvtab[in[i] & 0x0f];

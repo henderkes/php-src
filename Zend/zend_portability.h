@@ -858,6 +858,13 @@ extern "C++" {
 
 #define __ZEND_DO_PRAGMA(x) _Pragma(#x)
 #define _ZEND_DO_PRAGMA(x) __ZEND_DO_PRAGMA(x)
+
+#if defined(__GNUC__) && __GNUC__ >= 8
+# define ZEND_UNROLL(n) _ZEND_DO_PRAGMA(GCC unroll n)
+#else
+# define ZEND_UNROLL(n)
+#endif
+
 #if defined(__clang__)
 # define ZEND_DIAGNOSTIC_IGNORED_START(warning) \
 	_Pragma("clang diagnostic push") \

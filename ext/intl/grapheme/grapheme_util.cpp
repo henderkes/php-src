@@ -233,6 +233,7 @@ finish:
 zend_long grapheme_ascii_check(const unsigned char *day, size_t len)
 {
 	int ret_len = len;
+	ZEND_UNROLL(4)
 	while ( len-- ) {
 	if ( *day++ > 0x7f || (*day == '\n' && *(day - 1) == '\r') )
 		return -1;
